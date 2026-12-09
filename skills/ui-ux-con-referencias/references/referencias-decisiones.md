@@ -42,14 +42,24 @@ en un informe largo.
 Recomienda una opción con razones y compromisos: qué se
 gana y qué se pierde con esa elección.
 
+- **Autónomo (por defecto):** recomienda 1 y constrúyela
+  sin esperar. No hay punto de elección. El usuario
+  puede pedir otra después; anótala y cámbiala entonces.
+- **Guiado, o si el usuario pide opciones:** presenta
+  2-3 opciones útiles en el hito de decisión visual,
+  espera su elección y construye solo después de ella.
 - Si ya hay dirección aprobada: 1 recomendación basada
   en ella, y una alternativa solo si hay un riesgo real
   de accesibilidad, claridad o costo.
-- Si no hay dirección: presenta 2-3 opciones útiles,
-  no por obligación, y recomienda una.
 - El usuario puede elegir otra, mezclar dos o pedir más.
   Anota su elección y no la vuelvas a discutir salvo que
   cambie el alcance.
+
+Modo A y Modo B son solo el punto de entrada de la
+referencia, no procesos distintos: A es un componente,
+B es una web completa. En ambos, “adaptar” es tomar el
+patrón visual, nunca copiar código, imágenes, logos,
+textos ni marca.
 
 ## Inspiración frente a copia
 

@@ -24,10 +24,12 @@ Flujo esperado:
    lotes y medidas, ubicación, amenidades como contexto,
    formulario de contacto, preguntas frecuentes. Excepciones:
    datos incompletos, envío fallido, vuelta atrás.
-3. Referencias: busca 2-3 landings inmobiliarias reales y
+3. Referencias: busca landings inmobiliarias reales y
    verificables, compara por claridad y costo, recomienda
-   una con razones y compromisos. No copies textos ni
-   imágenes de la referencia.
+   una con razones y compromisos y constrúyela. En
+   autónomo, no esperes una elección. En guiado, presenta
+   2-3 y espera la elección antes de construir. No copies
+   textos ni imágenes de la referencia.
 4. Sistema: reutiliza tokens del proyecto si existen;
    si no, crea un sistema mínimo y anótalo como tal.
 5. Implementación: si es grande, delega a

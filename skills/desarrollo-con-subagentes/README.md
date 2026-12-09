@@ -15,7 +15,7 @@ integración y verificación final antes de entregar.
 Desde el repo `ux-design-agent`:
 
 ```bash
-./install.sh --skill desarrollo-con-subagentes
+bash install.sh --skill desarrollo-con-subagentes
 ```
 
 O manual:
@@ -108,7 +108,9 @@ resultado. Detalle completo en `examples/ejemplo-fitflow-login.md`.
 1. Aclara objetivo y criterios de aceptación.
 2. Escribe plan y contratos (API, archivos por subagente, formato de datos).
 3. Lanza subagentes en paralelo (backend, frontend, tests, revisor).
-4. Integra, verifica (build + tests + prueba manual) y entrega.
+4. Integra, verifica (build + tests + prueba manual, o
+   declara la prueba manual como pendiente con pasos
+   exactos si no hay navegador o emulador) y entrega.
 5. Si algo no se pudo verificar, lo dice explícitamente, no lo
    presenta como terminado.
 

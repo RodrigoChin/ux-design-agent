@@ -28,8 +28,11 @@ ejecutable y verificable:
   especialistas en paralelo (backend, frontend, tests, revisor),
   cada uno con archivos permitidos y sin solaparse.
 - **Salida:** la feature integrada, con build y tests en verde
-  y prueba manual del flujo principal. Si algo no se pudo
-  verificar, se dice explícitamente, no se presenta como terminado.
+  y prueba manual del flujo principal, o, si no hay
+  navegador o emulador, con esa prueba declarada como
+  pendiente y con pasos exactos para hacerla. Si algo no
+  se pudo verificar, se dice explícitamente, no se
+  presenta como terminado.
 
 ## Alcance
 
@@ -187,6 +190,19 @@ No entregues sin haber corrido, como mínimo:
 
 Si algo no se pudo verificar, dilo explícitamente:
 qué quedó sin probar y por qué. No lo presentes como terminado.
+
+**Sin navegador o emulador, degrada así, no inventes
+una prueba manual:**
+
+- Corre lo que sí se puede: build, tests, lint, y
+  llamadas reales a la API con curl o equivalente.
+- Revisa el flujo por código: qué pantalla llama a qué
+  endpoint, con qué datos, y qué estado muestra.
+- Declara la prueba manual como **no verificada** y
+  entrega los pasos exactos para hacerla: comandos,
+  credenciales de prueba, datos y qué debe verse.
+- No digas “flujo probado” si solo se corrieron tests
+  o se leyó el código.
 
 ## 7. Entrega
 

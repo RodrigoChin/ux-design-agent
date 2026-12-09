@@ -16,21 +16,6 @@ TARGET_CODEX=false
 ONLY_SKILL=""
 LIST_ONLY=false
 
-while [ $# -gt 0 ]; do
-  case "$1" in
-    --claude) TARGET_CLAUDE=true; shift ;;
-    --codex) TARGET_CODEX=true; shift ;;
-    --all) TARGET_CLAUDE=true; TARGET_CODEX=true; shift ;;
-    --list) LIST_ONLY=true; shift ;;
-    --skill) ONLY_SKILL="$2"; shift 2 ;;
-    -h|--help)
-      echo "Uso: ./install.sh [--claude] [--codex] [--all] [--list] [--skill <nombre>]"
-      exit 0
-      ;;
-    *) echo "Opción desconocida: $1" >&2; exit 1 ;;
-  esac
-done
-
 list_skills() {
   [ -d "$SKILLS_DIR" ] || { echo "No existe skills/ en $SCRIPT_DIR" >&2; exit 1; }
   for d in "$SKILLS_DIR"/*/; do
@@ -38,6 +23,29 @@ list_skills() {
     basename "$d"
   done | sort
 }
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --claude) TARGET_CLAUDE=true; shift ;;
+    --codex) TARGET_CODEX=true; shift ;;
+    --all) TARGET_CLAUDE=true; TARGET_CODEX=true; shift ;;
+    --list) LIST_ONLY=true; shift ;;
+    --skill)
+      if [ $# -lt 2 ] || [ "${2:-}" = "" ] || case "${2:-}" in -*) true;; *) false;; esac; then
+        echo "Falta el nombre de la skill: ./install.sh --skill <nombre>" >&2
+        echo "Skills disponibles:" >&2
+        list_skills >&2
+        exit 1
+      fi
+      ONLY_SKILL="$2"; shift 2 ;;
+
+    -h|--help)
+      echo "Uso: ./install.sh [--claude] [--codex] [--all] [--list] [--skill <nombre>]"
+      exit 0
+      ;;
+    *) echo "Opción desconocida: $1" >&2; exit 1 ;;
+  esac
+done
 
 if [ "$LIST_ONLY" = true ]; then
   list_skills
@@ -57,7 +65,11 @@ install_one() {
   local dest="$dest_base/$skill"
   [ -f "$src/SKILL.md" ] || { echo "  ! $skill no tiene SKILL.md, se omite" >&2; return 0; }
   mkdir -p "$dest_base"
-  rm -rf "$dest"
+  if [ -d "$dest" ]; then
+    local backup="$dest.bak-$(date +%Y%m%d%H%M%S)"
+    mv "$dest" "$backup"
+    echo "  ! Copia anterior de $skill guardada en $backup"
+  fi
   cp -r "$src" "$dest"
   echo "  ✓ $skill -> $dest ($label)"
 }

@@ -1,6 +1,6 @@
 ---
 name: ui-ux-con-referencias
-description: Cuando el usuario pide construir o rediseñar UI para un equipo sin diseñador UX/UI, define el problema con la evidencia disponible, diseña la experiencia antes del acabado visual, busca referencias verificables solo si hacen falta, propone una decisión justificada, construye respetando el sistema y los contratos existentes, y valida con evidencia declarada. Deduce el alcance de la petición, resuelve detalles reversibles sin preguntar, y pregunta solo lo que cambia objetivo, alcance o dirección. Úsala antes de escribir código de UI, no después.
+description: Cuando pidas una pantalla, interfaz, UI o UX — rediseñar, mejorar este diseño, facelift o crear una pantalla nueva — define el problema con evidencia, diseña la experiencia antes del visual, usa referencias verificables solo si hacen falta, propone una decisión justificada y valida con evidencia. Deduce el alcance y pregunta solo lo que cambia objetivo, alcance o dirección.
 ---
 
 # UI/UX con referencias
@@ -50,6 +50,30 @@ sin utilidad.
   patrones. Tampoco es para lógica de negocio ni backend,
   salvo lo necesario para que la UI funcione.
 
+## Dos modos de referencia
+
+No preguntes por modo. Dedúcelo de la petición: si pide
+un componente concreto, Modo A; si pide el estilo de una
+web o app, o pasa un enlace, Modo B; si no pide ninguno,
+no hay modo, usa el sistema existente o la referencia
+aprobada.
+
+- **Modo A — Un componente para adaptar:** ya existe la
+  pantalla y solo falta un componente: una tabla, una
+  card, un sidebar, un selector de plan. Busca el patrón
+  de ese componente en referencias verificables y
+  adáptalo a los datos y al sistema del proyecto.
+- **Modo B — Una web completa como referencia:** se quiere
+  el estilo completo de una web o app. El usuario pasa
+  el enlace real, o el agente busca candidatas
+  verificables. Si el usuario dio el enlace, esa web
+  manda.
+
+“Copiar / adaptar” significa tomar el patrón visual:
+layout, jerarquía, estructura y estados. Nunca copiar
+código, imágenes, logos, textos, marca ni material sin
+licencia de la referencia.
+
 ## Autonomía
 
 No preguntes obligatoriamente por modo guiado/autónomo ni
@@ -69,6 +93,16 @@ respeta preferencias explícitas del usuario.
   componente.
 - Si el usuario pide explícitamente modo guiado, respétalo.
   Si pide modo autónomo, avanza y documenta supuestos.
+- **Decisión visual y elección del usuario:** por defecto,
+  en modo autónomo, recomienda una opción justificada
+  y constrúyela, sin esperar. No hay punto de elección
+  en autónomo: el usuario puede pedir otra opción
+  después, y la anotas. En modo guiado, o cuando el
+  usuario pide opciones, presenta 2-3 alternativas en
+  el hito de decisión visual, espera su elección y
+  construye solo después de ella. No presentes 3
+  opciones por obligación en autónomo, ni construyas
+  sin esperar en guiado.
 - Detente solo si falta información esencial o una decisión
   cambia el alcance. Una duda esencial bloquea solo el
   trabajo que depende de ella, no todo el resto.
@@ -137,6 +171,13 @@ y costo de implementación. Recomienda una opción con
 razones y compromisos. Diferencia inspiración visual de
 copia de código, marca o material sin licencia.
 
+Regla de decisión: en autónomo, recomienda una y
+constrúyela sin esperar. En guiado, o si el usuario pide
+opciones, presenta 2-3 en el hito de decisión visual y
+espera su elección antes de construir. Si ya hay una
+dirección aprobada, recomienda 1 basada en ella, y una
+alternativa solo si hay un riesgo real.
+
 ### 4. Sistema de diseño
 
 Lee `references/sistema-diseno.md`.
@@ -186,7 +227,8 @@ no crees registros redundantes.
 
 ```
 Modo y alcance: <pequeño / mediano / grande>
-Decisión visual: <recomendación + razones + compromisos>
+Modo de referencia: <A: componente / B: web completa / ninguno>
+Decisión visual: <recomendación + razones + compromisos; en guiado, opción elegida por el usuario>
 Referencia usada: <nombre + enlace verificado, o "sistema existente", o "ninguna, no hacía falta">
 Tokens y sistema: <qué se reutilizó, qué se añadió>
 Qué se construyó: <pantallas / componentes / archivos>

@@ -1,1 +1,16 @@
-{"metadata":{"description":"Agent skills for UX/UI design in Claude Code and Codex."},"name":"ux-design-agent","owner":{"name":"Rodrigo Israel López"},"plugins":[{"description":"Agent skills for UX/UI design in Claude Code and Codex. Search real UI references, propose alternatives, let the user choose, and build the chosen design with subagents.","name":"ux-design-agent","source":"./"}]}
+{
+  "metadata": {
+    "description": "Agent skills for UX/UI design in Claude Code and Codex."
+  },
+  "name": "ux-design-agent",
+  "owner": {
+    "name": "Rodrigo Israel L\u00f3pez"
+  },
+  "plugins": [
+    {
+      "description": "Agent skills for UX/UI design in Claude Code and Codex. Search real UI references, propose a justified decision, and build it \u2014 with options for you to choose when you ask for them.",
+      "name": "ux-design-agent",
+      "source": "./"
+    }
+  ]
+}

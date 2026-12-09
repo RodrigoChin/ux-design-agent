@@ -13,7 +13,7 @@ trabajar.
 
 ## Cómo ejecutar un caso
 
-1. Instala la skill desde este repo: `./install.sh --skill ui-ux-con-referencias`
+1. Instala la skill desde este repo: `bash install.sh --skill ui-ux-con-referencias`
 2. Elige tu proyecto y abre su carpeta como contexto.
 3. Copia el prompt del caso, sustituyendo lo que está
    entre `<...>` por los datos reales de tu proyecto.

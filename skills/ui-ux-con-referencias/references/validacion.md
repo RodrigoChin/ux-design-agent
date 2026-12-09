@@ -17,6 +17,22 @@ al cambio: no todo aplica a todo.
 - Zoom y movimiento reducido: el contenido sigue siendo
   legible y usable.
 - Contraste y legibilidad: texto y estados distinguibles.
+  Umbrales mínimos (WCAG 2.2 AA): texto normal 4.5:1,
+  texto grande 3:1, componentes de UI e indicador de
+  foco 3:1. Si no puedes medir el contraste, declara
+  que no se verificó; no digas que pasa.
+- Objetivo táctil: mínimo 44×44 pt en iOS y 48×48 dp
+  en Android, con al menos 8 pt/dp de separación entre
+  objetivos. Si un botón es más pequeño, declara que
+  no cumple y por qué.
+- Móvil: respeta safe areas (notch, barra de estado,
+  indicador de inicio), no pongas contenido ni acciones
+  bajo ellos; usa los insets de safe area de la
+  plataforma. Sigue las guías de la plataforma
+  (iOS Human Interface Guidelines / Material Design)
+  para navegación, gestos y patrones. Prueba en los
+  tamaños que la tarea indique y anota en cuáles se
+  comprobó; si solo se probó en escritorio, dilo.
 
 ## Tres tipos de comprobación, sin mezclarlos
 

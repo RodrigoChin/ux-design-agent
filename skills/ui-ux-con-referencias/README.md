@@ -17,7 +17,7 @@ declarada.
 Desde el repo `ux-design-agent`:
 
 ```bash
-./install.sh --skill ui-ux-con-referencias
+bash install.sh --skill ui-ux-con-referencias
 ```
 
 O manual:
@@ -27,8 +27,10 @@ cp -r skills/ui-ux-con-referencias ~/.claude/skills/
 cp -r skills/ui-ux-con-referencias ~/.codex/skills/
 ```
 
-El instalador copia `SKILL.md`, `README.md`, `references/`
-y `examples/` completos.
+El instalador copia `SKILL.md`, `README.md`, `references/`,
+`examples/` y `evaluation/` completos. Si ya existe una
+copia instalada, la mueve a `<skill>.bak-<fecha>` antes
+de sustituirla, no la borra.
 
 ## Cómo trabaja
 
@@ -57,7 +59,12 @@ cargan solo cuando tocan: `brief-evidencia.md`,
 
 ## Los dos modos de referencia
 
-**Modo A — Buscar un componente para copiar / adaptar**
+No se preguntan: se deducen de tu petición. Si pides un
+componente concreto, Modo A; si pides el estilo de una
+web o app, o pasas un enlace, Modo B; si no pides ninguno,
+no hay modo.
+
+**Modo A — Un componente para adaptar**
 
 Ya existe la pantalla y solo falta un componente: una tabla,
 una card, un sidebar, un selector de plan.
@@ -66,11 +73,23 @@ una card, un sidebar, un selector de plan.
 
 Se quiere el estilo completo de una web o app como referencia.
 Tú pasas el enlace real, o el agente busca candidatas
-verificables y tú eliges 1. Si das el enlace, esa web manda.
+verificables. Si das el enlace, esa web manda.
+
+“Copiar / adaptar” significa tomar el patrón visual:
+layout, jerarquía, estructura y estados. Nunca copiar
+código, imágenes, logos, textos, marca ni material sin
+licencia.
 
 Las referencias son opcionales. Un sistema existente o una
 referencia aprobada puede ser suficiente. No se exigen 3
 opciones por obligación.
+
+**Decisión visual y elección:** por defecto, en modo
+autónomo, el agente recomienda una opción justificada y
+la construye sin esperar. En modo guiado, o cuando pides
+opciones, presenta 2-3 alternativas en el hito de
+decisión visual, espera tu elección y construye solo
+después de ella.
 
 ## Ejemplos concretos
 
@@ -87,10 +106,12 @@ opciones por obligación.
 > documenta supuestos y pregúntame solo si algo cambia el
 > alcance.
 
-Qué debes recibir: 3 opciones con enlace real, qué se
-copiaría de cada una, pros y contras, y una recomendación
-con razones. Tú eliges 1, el agente extrae la especificación
-y construye esa tabla.
+Qué debes recibir: 1 recomendación justificada con enlace
+real, qué patrón se adaptaría de ella, pros y contras,
+y la tabla construida, sin esperar tu elección. Es
+autónomo: avanza sin preguntar por cada detalle, como
+dice el prompt. Si quieres elegir entre opciones, pide
+modo guiado o pide opciones explícitamente.
 
 Detalle en `examples/ejemplo-componente-tabla-pagos.md`.
 
@@ -120,6 +141,16 @@ Detalle en `examples/ejemplo-dashboard-fitflow.md`.
 > captar leads. Lidera con terrenos, no con una casa.
 
 Detalle en `examples/ejemplo-landing-inmobiliaria.md`.
+
+### Ejemplo de otro stack — tabla de pedidos en React + Next.js
+
+> Usa la skill ui-ux-con-referencias en Modo A para una
+> tabla de pedidos del admin de una tienda en línea,
+> React + Next.js + Tailwind CSS. Adapta su forma de
+> mostrar el estado, no toda la pantalla. Datos reales,
+> no lorem ipsum. Avanza sin preguntar por cada detalle.
+
+Detalle en `examples/ejemplo-tabla-pedidos-react.md`.
 
 ### Ejemplo mediano — formulario existente
 
