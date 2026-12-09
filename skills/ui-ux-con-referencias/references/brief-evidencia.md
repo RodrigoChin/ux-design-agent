@@ -1,7 +1,9 @@
 # Brief y evidencia
 
-Cárgala en el Paso 1 de SKILL.md. Es breve: si el recorrido
-es pequeño, usa solo la plantilla de 5 líneas.
+Cárgala en el Paso 1 de SKILL.md, salvo en un cambio mínimo
+e inequívoco, donde se salta el brief. Es breve: si el
+recorrido es pequeño, usa solo la plantilla de 5 líneas,
+y solo si hace falta.
 
 ## Qué leer antes de preguntar
 

@@ -65,8 +65,10 @@ herramientas del proyecto. Usa esta skill solo cuando la
 delegación aporte valor y existan tareas independientes
 que lo justifiquen.
 
-Si tu entorno no tiene subagentes nativos, simula el mismo flujo
-por turnos, en el mismo orden, y deja por escrito qué haría cada rol.
+Si tu entorno no tiene subagentes nativos, trabaja directamente,
+sin simular el flujo por turnos y sin simular revisiones
+independientes. Declara en la entrega: “No hubo revisión
+independiente: el trabajo se hizo directamente, sin subagentes”.
 
 ## 1. Antes de lanzar nada
 

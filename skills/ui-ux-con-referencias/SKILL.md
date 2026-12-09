@@ -23,9 +23,17 @@ el agente resuelve lo reversible y lo documenta.
 Elige el recorrido según el tamaño. No exijas documentos
 sin utilidad.
 
+- **Mínimo e inequívoco:** cambiar un texto, un color de un
+  estado o un dato visible, cuando la petición dice qué,
+  dónde y por qué valor, sin ambigüedad. Edición directa:
+  haz el cambio, comprueba solo ese componente y entrega.
+  Sin brief de 5 líneas, sin separar hechos, inferencias,
+  supuestos y pendientes, sin referencias y sin registro
+  de decisiones.
 - **Pequeño:** un componente, un texto, un estado, un arreglo
-  visual. Recorrido ligero: brief en 5 líneas, reutiliza el
-  sistema, valida ese componente. Sin arquitectura completa,
+  visual, cuando hay alguna duda sobre cómo debe quedar.
+  Recorrido ligero: brief corto solo si hace falta, reutiliza
+  el sistema, valida ese componente. Sin arquitectura completa,
   sin 3 referencias, sin registro de decisiones salvo que
   cambie algo relevante.
 - **Mediano:** una pantalla o un flujo, como un formulario o
@@ -69,7 +77,10 @@ respeta preferencias explícitas del usuario.
 
 ### 1. Brief y evidencia
 
-Lee `references/brief-evidencia.md`.
+Excepción: si el cambio es mínimo e inequívoco, salta este
+paso. Edita directamente y comprueba solo ese componente.
+
+En los demás casos, lee `references/brief-evidencia.md`.
 
 Lee el repositorio, README, sistema de diseño y datos reales
 antes de preguntar. No preguntes lo que el repo ya responde.
