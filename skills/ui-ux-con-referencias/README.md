@@ -151,9 +151,11 @@ landing nueva, formulario existente, sistema establecido,
 referencia aprobada, brief incompleto, entorno sin navegador
 ni subagentes, más dos controles: consulta informativa y
 cambio pequeño e inequívoco, que es edición directa sin
-brief. Cada caso usa un fixture incluido en
-`evaluation/fixtures/` y una referencia fija, para que
-dos ejecuciones se puedan comparar sin depender de FitFlow.
+brief. La skill es general, no trae proyectos de prueba:
+cada caso es una plantilla que se aplica a tu propio
+proyecto, con sus datos reales y la referencia que tú
+apruebes. Dos ejecuciones se comparan cuando usan el
+mismo proyecto, los mismos datos y la misma referencia.
 Cada caso registra entrada, resultado esperado, comportamiento
 observado y aprobado / fallido / no ejecutado. Una lectura
 del texto no demuestra que la skill funcione: hace falta
