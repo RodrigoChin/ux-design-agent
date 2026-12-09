@@ -73,7 +73,7 @@ información.
 - Solo entonces construye.
 
 Ejemplo: "quiero que el dashboard se vea como esta web:
-https://ejemplo.com".
+<pega aquí tu enlace real>".
 
 ## Alcance
 
