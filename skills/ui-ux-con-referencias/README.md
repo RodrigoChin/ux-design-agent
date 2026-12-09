@@ -3,11 +3,14 @@
 Skill portable para Claude Code, Codex y otros agentes.
 Resuelve esto: un agente sin referencias construye la UI
 genérica de siempre, no te gusta, y empiezas a iterar a ciegas.
+Y un agente con demasiado proceso convierte un cambio
+pequeño en un proyecto completo.
 
-Esta skill guía el diseño paso a paso, de la mano, sin
-construir a lo loco: primero se elige el modo, luego se busca,
-se proponen 3 alternativas, el usuario elige, se extraen los
-tokens y solo entonces se construye.
+Esta skill define el problema con evidencia, diseña la
+experiencia antes del visual, busca referencias solo si
+hacen falta, propone una decisión justificada, construye
+respetando el sistema existente y valida con evidencia
+declarada.
 
 ## Instalación
 
@@ -24,7 +27,35 @@ cp -r skills/ui-ux-con-referencias ~/.claude/skills/
 cp -r skills/ui-ux-con-referencias ~/.codex/skills/
 ```
 
-## Los dos modos
+El instalador copia `SKILL.md`, `README.md`, `references/`
+y `examples/` completos.
+
+## Cómo trabaja
+
+No pregunta obligatoriamente por modo guiado/autónomo ni
+por componente/web. Deduce el alcance de la petición y
+respeta tus preferencias explícitas.
+
+- Por defecto, resuelve detalles reversibles y documenta
+  supuestos. Pregunta solo lo que cambia objetivo, alcance
+  o dirección, y agrupa las preguntas en un solo bloque.
+- En modo guiado, revisa en hitos: brief, decisión visual
+  y entrega. No pide revisión por cada componente.
+- Elige el recorrido según el tamaño: ligero para un
+  cambio pequeño, completo para una pantalla o flujo,
+  completo con arquitectura y validación para una app
+  o landing nueva.
+
+Pasos: 1 Brief y evidencia, 2 Arquitectura y experiencia,
+3 Referencias y decisión, 4 Sistema de diseño,
+5 Implementación, 6 Validación y entrega.
+
+Los recursos de cada paso viven en `references/` y se
+cargan solo cuando tocan: `brief-evidencia.md`,
+`arquitectura-ux.md`, `referencias-decisiones.md`,
+`sistema-diseno.md`, `validacion.md` y `decisiones.md`.
+
+## Los dos modos de referencia
 
 **Modo A — Buscar un componente para copiar / adaptar**
 
@@ -34,34 +65,16 @@ una card, un sidebar, un selector de plan.
 **Modo B — Usar una web de referencia**
 
 Se quiere el estilo completo de una web o app como referencia.
-Tú pasas el enlace real, o el agente busca 3 webs candidatas
-y tú eliges 1. Si das el enlace, esa web manda.
+Tú pasas el enlace real, o el agente busca candidatas
+verificables y tú eliges 1. Si das el enlace, esa web manda.
 
-## Cómo te guía
-
-1. **Paso 0:** te pregunta el modo (A o B).
-2. **Paso 1:** confirma el contexto contigo (pantalla, para
-   quién, web/móvil, marca, stack, qué no debe tener).
-3. **Paso 2:** busca en Dribbble, Behance, Mobbin, Figma
-   Community, Awwwards y UI Garage. No inventa enlaces.
-4. **Paso 3:** te presenta 3 alternativas y se detiene
-   hasta que elijas una. Puedes elegir 1, mezclar 2 o
-   pedir otras 3.
-5. **Paso 4:** extrae los tokens (colores, tipografía,
-   layout, componentes, estados) y te pide confirmar
-   el plan visual.
-6. **Paso 5:** construye pieza por pieza, mostrándote
-   el avance y pidiendo revisión.
-7. **Paso 6:** verifica contra la referencia y entrega.
-
-Tú decides en cada puerta. El agente no avanza dos pasos
-sin tu elección.
+Las referencias son opcionales. Un sistema existente o una
+referencia aprobada puede ser suficiente. No se exigen 3
+opciones por obligación.
 
 ## Ejemplos concretos
 
-### Ejemplo 1 — Modo A: tabla de pagos para copiar su forma de mostrar vencidos
-
-Copia y pega:
+### Ejemplo autónomo — tabla de pagos
 
 > Usa la skill ui-ux-con-referencias en Modo A para buscar
 > una tabla de pagos para el CRM de FitFlow.
@@ -70,69 +83,74 @@ Copia y pega:
 > miembro, plan, monto, fecha, estado (al corriente / vencido)
 > y acción de registrar pago. Quiero copiar su forma de mostrar
 > pagos vencidos, no toda la pantalla. Datos reales del proyecto,
-> no lorem ipsum.
+> no lorem ipsum. Avanza sin preguntarme por cada detalle,
+> documenta supuestos y pregúntame solo si algo cambia el
+> alcance.
 
-Qué debes recibir antes de que construya nada: 3 opciones
-con enlace real, qué se copiaría de cada una, pros y contras.
-Tú respondes, por ejemplo: "la 2, pero con el badge de
-vencido de la 1". Solo entonces extrae la especificación
-del componente y construye esa tabla.
+Qué debes recibir: 3 opciones con enlace real, qué se
+copiaría de cada una, pros y contras, y una recomendación
+con razones. Tú eliges 1, el agente extrae la especificación
+y construye esa tabla.
 
-Detalle completo en `examples/ejemplo-componente-tabla-pagos.md`.
+Detalle en `examples/ejemplo-componente-tabla-pagos.md`.
 
-### Ejemplo 2 — Modo B: rediseñar el dashboard del CRM de FitFlow
+### Ejemplo guiado — dashboard de FitFlow
 
-> Usa la skill ui-ux-con-referencias en Modo B para rediseñar
-> el dashboard del CRM de FitFlow.
+> Usa la skill ui-ux-con-referencias en Modo B, en modo
+> guiado, para rediseñar el dashboard del CRM de FitFlow.
 >
 > Contexto: admin de gym, web responsive, Vue 3.
 > Debe mostrar ingresos del mes, miembros activos,
 > asistencia de hoy, renovaciones próximas y pagos recientes.
 > Datos reales del proyecto, no lorem ipsum.
-> Busca en Dribbble, Behance y Mobbin.
+> Busca en Dribbble, Behance y Mobbin. Revísame el brief
+> y la decisión visual antes de construir.
 
-Qué debes recibir: 3 dashboards candidatos con enlace,
-estilo, layout, pros y contras. Tú eliges 1, el agente
-extrae sus tokens, te los confirma y construye el dashboard
-siguiendo esos tokens.
+Qué debes recibir: brief confirmado, 3 dashboards candidatos
+con recomendación justificada, tokens confirmados, y
+construcción solo después de tu visto bueno en esos hitos.
 
-Detalle completo en `examples/ejemplo-dashboard-fitflow.md`.
+Detalle en `examples/ejemplo-dashboard-fitflow.md`.
 
-### Ejemplo 3 — Modo B con tu propia web de referencia
+### Ejemplo grande — landing inmobiliaria
 
-> Usa la skill ui-ux-con-referencias en Modo B para que el
-> login de FitFlow se vea como esta web: <pega aquí tu enlace real>
->
-> Contexto: app Flutter, para miembros de gym. Quiero su
-> estilo y su layout, adaptados a nuestros colores y a
-> nuestro contenido. No copies sus imágenes ni sus textos.
+> Usa la skill ui-ux-con-referencias para crear la landing
+> de Ciudad Central Mérida, terrenos en Tixkokob, Yucatán.
+> Terrenos de 133 a 304.3 m², desde $678,300. Objetivo:
+> captar leads. Lidera con terrenos, no con una casa.
 
-Qué debes recibir: 3 adaptaciones de esa web a tu proyecto,
-por ejemplo "tal cual, pero con tus colores", "su layout
-con cards más grandes", "su estilo, versión clara".
-Tú eliges 1 y el agente construye solo esa.
+Detalle en `examples/ejemplo-landing-inmobiliaria.md`.
 
-### Ejemplo 4 — Qué NO es un buen uso
+### Ejemplo mediano — formulario existente
 
-> Hazme el dashboard bonito.
+> Usa la skill ui-ux-con-referencias para mejorar el
+> formulario de registro de pago del CRM de FitFlow.
+> Hoy pierde los datos cuando hay un error. No rediseñes
+> toda la pantalla, solo el formulario. Reutiliza los
+> componentes existentes.
 
-Sin modo, sin contexto, sin pantalla ni plataforma, el
-agente tiene que preguntar todo en el Paso 0 y Paso 1
-antes de buscar. Esta skill no adivina el gusto del usuario.
+Detalle en `examples/ejemplo-formulario-existente.md`.
 
 ## Qué recibes al final
 
 ```
-Modo: A (componente) / B (web de referencia)
-Referencia elegida: <nombre + enlace real>
-Tokens usados: <colores, tipografía, layout>
+Modo y alcance: <pequeño / mediano / grande>
+Decisión visual: <recomendación + razones + compromisos>
+Referencia usada: <nombre + enlace verificado, o "sistema existente", o "ninguna, no hacía falta">
+Tokens y sistema: <qué se reutilizó, qué se añadió>
 Qué se construyó: <pantallas / componentes / archivos>
-Cómo verlo: <comandos y pasos exactos>
-Qué se adaptó de la referencia: <lista corta>
-Decisiones del usuario: <qué eligió en cada puerta>
+Cómo probarlo: <comandos y pasos exactos>
+Validación: <qué se comprobó, cómo, y qué no pudo verificarse>
+Supuestos: <lista corta>
 ```
 
-## Ejemplos en archivos
+## Evaluación
 
-Ver `examples/ejemplo-dashboard-fitflow.md` (Modo B) y
-`examples/ejemplo-componente-tabla-pagos.md` (Modo A).
+Los casos reproducibles están en `evaluation/casos.md`:
+landing nueva, formulario existente, sistema establecido,
+referencia aprobada, brief incompleto, entorno sin navegador
+ni subagentes, más dos controles: consulta informativa y
+cambio pequeño. Cada caso registra entrada, resultado
+esperado, comportamiento observado y aprobado / fallido /
+no ejecutado. Una lectura del texto no demuestra que la
+skill funcione: hace falta una sesión real con un agente.

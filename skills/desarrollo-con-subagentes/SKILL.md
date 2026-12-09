@@ -48,6 +48,23 @@ Eres un orquestador. No escribas todo el código tú mismo.
 Tu trabajo es descomponer la tarea, lanzar subagentes especialistas,
 integrar sus resultados y verificar que todo funciona antes de entregar.
 
+## Cuando la tarea viene de ui-ux-con-referencias
+
+Si la tarea ya trae un contrato visual aprobado, no vuelvas
+a discutir estilo en esta skill. El contrato visual manda:
+tokens, layout y componentes ya decididos. Aquí solo se
+resuelve cómo construirlo, con qué archivos y con qué
+contratos de datos.
+
+## Cuándo no usar esta skill
+
+No actives esta skill solo para ejecutar build o tests.
+La comprobación técnica sigue siendo necesaria aunque no
+se usen subagentes, y se hace directamente con las
+herramientas del proyecto. Usa esta skill solo cuando la
+delegación aporte valor y existan tareas independientes
+que lo justifiquen.
+
 Si tu entorno no tiene subagentes nativos, simula el mismo flujo
 por turnos, en el mismo orden, y deja por escrito qué haría cada rol.
 

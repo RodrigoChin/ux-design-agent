@@ -8,8 +8,8 @@ Skills in formato Agent Skills (SKILL.md), sin dependencias de herramientas prop
 
 | Skill | Qué hace |
 |---|---|
-| `ui-ux-con-referencias` | **Problema:** el agente construye una UI genérica que al usuario no le gusta, y se itera a ciegas. **Solución:** guía el diseño paso a paso, con dos modos — (A) buscar un componente para copiar/adaptar o (B) usar una web completa como referencia —, busca en Dribbble, Behance, Mobbin, Figma Community y Awwwards, propone 3 alternativas, el usuario elige en cada puerta de decisión, y solo entonces construye. |
-| `desarrollo-con-subagentes` | **Problema:** una tarea mediana en un solo prompt sale a medias, sin probar y con backend/frontend desalineados. **Solución:** la reparte entre subagentes especialistas (backend, frontend, tests, revisor), con contratos, integración y verificación final antes de entregar. Apoya a la skill de UI/UX en la construcción. |
+| `ui-ux-con-referencias` | **Problema:** el agente construye una UI genérica que al usuario no le gusta, y se itera a ciegas. **Solución:** define el problema con evidencia, diseña la experiencia antes del visual, busca referencias solo si hacen falta, propone una decisión justificada, reutiliza el sistema existente y valida con evidencia declarada. Proceso proporcional: ligero para cambios pequeños, completo para pantallas y proyectos nuevos. |
+| `desarrollo-con-subagentes` | **Problema:** una tarea mediana en un solo prompt sale a medias, sin probar y con backend/frontend desalineados. **Solución:** la reparte entre subagentes especialistas (backend, frontend, tests, revisor), con contratos, integración y verificación final antes de entregar. Apoya a la skill de UI/UX en la construcción, solo cuando delegar aporte valor. |
 
 ## Instalación
 
@@ -64,6 +64,10 @@ Después de instalar, pídele al agente que use la skill:
 > Usa la skill ui-ux-con-referencias para rediseñar el dashboard del CRM de FitFlow, para admin de gym, web, con los datos reales que ya tiene.
 
 Ver el README de cada skill en `skills/<skill>/README.md` para ejemplos completos.
+
+La skill principal `ui-ux-con-referencias` es una orquestadora breve. Los procedimientos especializados viven en `skills/ui-ux-con-referencias/references/` y se cargan solo cuando tocan: brief y evidencia, arquitectura, referencias y decisiones, sistema de diseño, validación y plantilla de decisiones. Los casos de evaluación reproducibles están en `skills/ui-ux-con-referencias/evaluation/casos.md`.
+
+El instalador copia `SKILL.md`, `README.md`, `references/` y `examples/` completos para Claude Code y Codex.
 
 ## Añadir una skill nueva
 

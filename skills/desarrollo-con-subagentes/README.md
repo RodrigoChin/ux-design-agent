@@ -28,6 +28,13 @@ cp -r skills/desarrollo-con-subagentes ~/.codex/skills/
 No depende de ninguna herramienta propietaria. Solo usa la
 herramienta nativa de subagentes de cada entorno.
 
+Cuando la tarea viene de `ui-ux-con-referencias`, el contrato
+visual ya está aprobado y no se vuelve a discutir estilo aquí.
+No actives esta skill solo para ejecutar build o tests: esa
+comprobación se hace directamente, con o sin subagentes.
+Úsala solo cuando haya tareas independientes que justifiquen
+delegar.
+
 ## Cuándo usarla / cuándo no
 
 - **Sí:** una feature, un bug complejo, un módulo o un refactor
