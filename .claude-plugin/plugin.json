@@ -1,0 +1,1 @@
+{"author":{"name":"Rodrigo Israel López"},"description":"Agent skills for UX/UI design in Claude Code and Codex. Search real UI references, propose alternatives, let the user choose, and build the chosen design with subagents.","license":"MIT","name":"ux-design-agent","version":"0.1.0"}
